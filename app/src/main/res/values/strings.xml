@@ -1,0 +1,475 @@
+<resources>
+    <string name="app_name">OhMyMeme AI</string>
+    <string name="search_hint">搜索表情包...</string>
+    <string name="clear_search">清空搜索</string>
+    <string name="transfer_in_progress">云端传输进行中</string>
+    <string name="sort_order_manifest">manifest 排序（点击切换反向）</string>
+    <string name="sort_order_manifest_desc">manifest 反向排序（点击回到正序）</string>
+    <string name="sort_order_name">名称 A-Z 排序（点击切换 Z-A）</string>
+    <string name="sort_order_name_desc">名称 Z-A 排序（点击回到 A-Z）</string>
+    <string name="sort_name_az">A-Z</string>
+    <string name="sort_name_za">Z-A</string>
+    <string name="action_import">导入</string>
+    <string name="import_menu_files">从文件导入</string>
+    <string name="import_menu_album">从手机相册导入</string>
+    <string name="import_menu_qq">从手机QQ缓存导入</string>
+    <string name="qq_import_title">从手机QQ缓存导入</string>
+    <string name="qq_search_hint">搜索文件名</string>
+    <string name="qq_col_dirs">目录</string>
+    <string name="qq_col_files">文件</string>
+    <string name="qq_sel_count">（已选 %1$d）</string>
+    <string name="qq_select_all">全选</string>
+    <string name="qq_clear_sel">清空</string>
+    <string name="qq_not_available">未检测到 Shizuku，请先安装并启动 Shizuku 后重试</string>
+    <string name="qq_permission_denied">未授予 Shizuku 权限，无法读取 QQ 缓存</string>
+    <string name="qq_scanning">正在扫描 QQ 缓存…</string>
+    <string name="qq_import_empty">未找到 QQ 缓存文件，请确认已安装手机 QQ</string>
+    <string name="qq_select_none">请先选择要处理的表情</string>
+    <string name="qq_import_confirm">导入</string>
+    <string name="qq_export_to">转存到…</string>
+    <string name="qq_import_running">正在导入…</string>
+    <string name="qq_export_running">正在转存…</string>
+    <string name="qq_export_done">已转存 %1$d 个表情到所选位置</string>
+    <string name="qq_export_failed">转存失败：%1$d 个</string>
+    <string name="qq_export_pick_failed">无法打开位置选择器</string>
+    <string name="qq_import_failed">导入失败</string>
+    <string name="more_actions">更多操作</string>
+    <string name="action_drag_to_reorder">拖动以调整顺序</string>
+    <string name="settings">设置</string>
+    <string name="developing">功能开发中...</string>
+    <string name="storage_pick_failed">所选位置不可用，已使用默认位置</string>
+    <string name="storage_pick_not_writable">所选位置无法写入，请选择应用可访问的目录</string>
+    <string name="import_done">已导入 %1$d 个表情包</string>
+    <string name="import_rejected">，跳过 %1$d 个（重复或超限）</string>
+    <string name="import_errors">，失败 %1$d 个</string>
+    <string name="scan_done">缓存扫描完成，新增 %1$d 个</string>
+    <string name="empty_title">还没有表情包</string>
+    <string name="empty_hint">点击「导入」添加</string>
+    <string name="share_title">分享表情包</string>
+    <string name="share_file_missing">表情包文件不存在，无法分享</string>
+    <string name="share_failed">分享失败</string>
+
+    <string name="badge_gif">GIF</string>
+    <string name="badge_webp">WebP</string>
+    <string name="badge_stego">隐写导入</string>
+
+    <string name="ctx_rename">重命名</string>
+    <string name="ctx_favorite">收藏</string>
+    <string name="ctx_unfavorite">取消收藏</string>
+    <string name="ctx_tag">打标签</string>
+    <string name="tag_editor_title">编辑标签</string>
+    <string name="tag_editor_title_batch">为 %1$d 个表情添加标签</string>
+    <string name="tag_input_hint">搜索已有标签或输入新标签，回车添加</string>
+    <string name="tag_selected_label">已选：</string>
+    <string name="tag_empty_hint">暂无匹配标签，输入后回车添加</string>
+    <string name="tags_saved">标签已保存</string>
+    <string name="tags_saved_batch">已为 %1$d 个表情更新标签</string>
+    <string name="ctx_add_collection">添加分组</string>
+    <string name="ctx_add_subgroup">加入小分组</string>
+    <string name="new_subcollection_title">新建小分组</string>
+    <string name="subcollection_created">已创建小分组</string>
+    <string name="subcollection_depth_limit">最多支持1层小分组</string>
+    <string name="ctx_remove_collection">从分组移除</string>
+    <string name="ctx_remove_recent">从最近使用中删除</string>
+    <string name="ctx_delete">删除</string>
+    <string name="rename_dialog_title">重命名</string>
+    <string name="rename_hint">输入新名称</string>
+    <string name="add_collection_dialog_title">添加分组</string>
+    <string name="add_collection_hint">输入分组名称</string>
+    <string name="add_collection_name_hint">输入新分组名或选择下方已有分组…</string>
+    <string name="add_collection_existing_section">加入已有分组</string>
+    <string name="collection_favorites">收藏夹</string>
+    <string name="collection_recent">最近使用</string>
+    <string name="collection_uncategorized">未分类</string>
+    <string name="delete_confirm_title">删除确认</string>
+    <string name="delete_confirm_message">确定删除「%1$s」？此操作不可恢复。</string>
+    <string name="ok">确定</string>
+    <string name="create_group">创建分组</string>
+    <string name="cancel">取消</string>
+    <string name="favorited">已收藏</string>
+    <string name="unfavorited">已取消收藏</string>
+    <string name="added_to_collection">已添加到分组：%1$s</string>
+    <string name="ctx_rename_collection">重命名分组</string>
+    <string name="ctx_delete_collection">删除分组</string>
+    <string name="ctx_clear_recent">清空最近使用</string>
+    <string name="rename_collection_dialog_title">重命名分组</string>
+    <string name="delete_collection_confirm_message">确定删除分组「%1$s」？分组内表情包将移回上层分组。</string>
+    <string name="clear_recent_confirm_title">清空最近使用</string>
+    <string name="clear_recent_confirm_message">确定清空最近使用列表？</string>
+    <string name="collection_renamed">分组已重命名</string>
+    <string name="collection_deleted">分组已删除</string>
+    <string name="recent_cleared">已清空最近使用</string>
+    <string name="sync_failed">自动同步失败</string>
+    <string name="sync_not_configured">尚未配置云端同步</string>
+    <string name="sync_done">同步完成</string>
+    <string name="sync_uploaded">上传 %1$d</string>
+    <string name="sync_downloaded">下载 %1$d</string>
+    <string name="sync_skipped">跳过 %1$d</string>
+    <string name="sync_deleted">删除 %1$d</string>
+    <string name="sync_removed_local">移除本地 %1$d</string>
+    <string name="sync_errors">失败 %1$d</string>
+    <string name="removed_from_recent">已从最近使用中删除</string>
+    <string name="removed_from_collection">已从分组移除</string>
+    <string name="deleted">已删除</string>
+    <string name="delete_failed">删除失败</string>
+    <string name="renamed">已重命名</string>
+    <string name="rename_failed">重命名失败</string>
+    <string name="input_empty">名称不能为空</string>
+
+    <string name="settings_title">OhMyMeme 设置</string>
+    <string name="back">返回</string>
+    <string name="search_section">搜索</string>
+    <string name="clipboard_mode_label">剪贴板自动粘贴</string>
+    <string name="clipboard_mode_hint">「应用切到前台」会在每次回到应用、或系统悬浮窗重新获得焦点时读取剪贴板并填入搜索框；「点击搜索框」会在搜索框为空且获得焦点时填入。剪贴板内容不会保存或上传，超过 500 字忽略；Android 12 及以上读取时系统会显示剪贴板访问提示。</string>
+    <string name="gif_section">动图</string>
+    <string name="gif_auto_play">动图自动播放</string>
+
+    <string name="collections_section">分组</string>
+    <string name="settings_show_uncategorized">显示「未分类」分组</string>
+    <string name="settings_record_recent_use">复制/分享时记录最近使用</string>
+
+    <string name="copy_process_title">复制处理</string>
+    <string name="copy_process_label">复制处理方式</string>
+    <string name="copy_mode_0">不处理，直接复制原图</string>
+    <string name="copy_mode_1">缩放为 WebP</string>
+    <string name="copy_mode_2">转换为 GIF</string>
+    <string name="copy_mode_3">转换为 GIF 并隐写原图（可无损还原）</string>
+    <string name="copy_mode_4">仅修改后缀为 GIF</string>
+    <string name="copy_process_hint">默认「仅修改后缀为 GIF」会把原图字节原样复制并只改扩展名；其余模式仅在静态图超过尺寸上限时生效。隐写模式会把原图信息随 GIF 隐藏，接收方可运行解码工具还原，但会显著增大文件体积。</string>
+    <string name="copy_avoid_webp_label">分享时避免 WebP</string>
+    <string name="copy_avoid_webp_hint">微信等应用会把 WebP 当作文件而非图片。开启后缩放输出 JPG（带透明转 PNG），WebP 静态图转 JPG、动画 WebP 转 GIF 再分享；「仅修改后缀为 GIF」模式不改动内容，不受此开关影响。</string>
+
+    <string name="sync_title">云端同步</string>
+    <string name="sync_auto_fetch">启动时自动获取远端索引</string>
+    <string name="sync_auto_sync">启动时自动同步</string>
+    <string name="settings_cloud_direct">云端直接使用（未下载的表情以云卡片展示，点击下载）</string>
+    <string name="settings_cloud_thumb_push">启动时自动上传缩略图到云端</string>
+    <string name="settings_cloud_thumb_mobile_data">移动网络时下载云端缩略图（仅影响启动预取，滚动加载不受限）</string>
+    <string name="cloud_confirm_title">开启云端直接使用？</string>
+    <string name="cloud_confirm_message">首次配置云同步。开启后网格会展示云端尚未下载的表情（带「云」角标），点击即可下载使用；关闭则仅同步已下载的表情。</string>
+    <string name="cloud_enable">开启</string>
+    <string name="cloud_disable">关闭</string>
+    <string name="cloud_downloading">正在下载云端表情…</string>
+    <string name="cloud_mask_downloading">下载中…</string>
+    <string name="cloud_downloaded">已下载云端表情</string>
+    <string name="cloud_download_failed">云端下载失败</string>
+    <string name="cloud_sha_mismatch">云端文件校验失败</string>
+    <string name="cloud_too_large">云端文件超出导入限制</string>
+    <string name="cloud_invalid_image">云端文件不是合法图片</string>
+    <string name="cloud_disabled">云端直接使用未开启</string>
+    <string name="cloud_no_sync">请先配置云同步</string>
+    <string name="cloud_not_found">云端清单中未找到该表情</string>
+    <string name="cloud_busy">该表情正在下载中</string>
+    <string name="badge_cloud">云</string>
+    <string name="settings_manifest_include_tags">将标签写入同步清单（meme-index.json）</string>
+    <string name="settings_manifest_include_favorites">将收藏夹写入同步清单（meme-index.json）</string>
+    <string name="settings_manifest_include_collections">将分组写入同步清单（meme-index.json）</string>
+    <string name="manifest_disable_title">关闭同步清单写入</string>
+    <string name="manifest_tags_disable_message">关闭后将无法云同步标签，确定要关闭吗？</string>
+    <string name="manifest_collections_disable_message">关闭后将无法云同步分组，确定要关闭吗？</string>
+    <string name="sync_storage_type">存储类型</string>
+    <string name="sync_type_none">无</string>
+    <string name="sync_type_ftp">FTP</string>
+    <string name="sync_type_s3">S3 兼容存储</string>
+    <string name="sync_type_r2">Cloudflare R2</string>
+    <string name="sync_type_webdav">WebDAV</string>
+    <string name="sync_delete_remote">上传时删除远端文件</string>
+    <string name="sync_remove_local">下载时删除本地多余文件</string>
+    <string name="sync_hide_upload_warn">上传前不再提醒</string>
+    <string name="show_upload_progress">上传时显示进度条</string>
+    <string name="show_upload_done">上传完毕显示提示</string>
+    <string name="show_download_progress">下载时显示进度条</string>
+    <string name="show_download_done">下载完毕显示提示</string>
+
+    <string name="ftp_host">FTP 服务器</string>
+    <string name="ftp_port">端口</string>
+    <string name="ftp_user">用户名</string>
+    <string name="ftp_password">密码</string>
+    <string name="remote_path">远程路径</string>
+    <string name="s3_endpoint">Endpoint URL</string>
+    <string name="s3_region">Region</string>
+    <string name="s3_bucket">Bucket</string>
+    <string name="s3_access_key">Access Key</string>
+    <string name="s3_secret_key">Secret Key</string>
+    <string name="s3_addressing_style_label">寻址方式</string>
+    <string name="s3_signature_version_label">签名版本</string>
+    <string name="s3_addressing_virtual">虚拟主机型 (Virtual-hosted)</string>
+    <string name="s3_addressing_path">路径型 (Path-style)</string>
+    <string name="s3_signature_v2">V2（兼容 OSS）</string>
+    <string name="s3_signature_v4">V4（AWS S3）</string>
+    <string name="path_prefix_opt">路径前缀（可选）</string>
+    <string name="r2_account_id">Cloudflare Account ID</string>
+    <string name="r2_access_key_id">R2 Access Key ID</string>
+    <string name="r2_secret_access_key">R2 Secret Access Key</string>
+    <string name="bucket_name">Bucket 名称</string>
+    <string name="webdav_url">WebDAV URL</string>
+    <string name="webdav_user">用户名</string>
+    <string name="webdav_password">密码</string>
+    <string name="webdav_path_opt">远程路径（可选）</string>
+    <string name="webdav_allow_insecure">忽略证书校验（不安全）</string>
+    <string name="webdav_allow_insecure_hint">仅用于自签名证书的 WebDAV 服务器；开启后不再验证服务器身份。</string>
+    <string name="webdav_ssl_untrusted_title">服务器证书不受信任</string>
+    <string name="webdav_ssl_untrusted_message">服务器证书不受信任，是否仍要继续使用？\n%1$s</string>
+    <string name="webdav_ssl_continue">继续使用</string>
+    <string name="webdav_ssl_abort">不使用</string>
+
+    <string name="btn_test_connection">测试连接</string>
+    <string name="btn_check_sync_status">检查同步状态</string>
+    <string name="btn_sync_push">上传到远端</string>
+    <string name="btn_sync_pull">从远端下载</string>
+    <string name="btn_sync_orphans">清理云端孤儿文件</string>
+    <string name="orphan_cleanup_confirm">扫描云端 memes/ 目录中未被清单记录的孤儿文件并删除。是否继续？</string>
+    <string name="sync_testing">测试连接中...</string>
+    <string name="sync_checking">检查同步状态中...</string>
+    <string name="sync_pushing">上传中...</string>
+    <string name="sync_pulling">下载中...</string>
+    <string name="sync_preparing">准备中...</string>
+    <string name="sync_bg_run">后台运行</string>
+    <string name="sync_upload_done_title">上传完成</string>
+    <string name="sync_download_done_title">下载完成</string>
+    <string name="sync_success_count">成功 %1$d 个</string>
+    <string name="close">关闭</string>
+
+    <string name="version_title">版本更新</string>
+    <string name="current_version">当前版本: %1$s</string>
+    <string name="btn_check_update">检查更新</string>
+    <string name="checking_update">检查中...</string>
+    <string name="already_latest">已是最新版本</string>
+    <string name="update_available">发现新版本</string>
+    <string name="update_message">新版本 v%1$s（当前 v%2$s），是否前往下载？</string>
+    <string name="update_download">下载</string>
+    <string name="update_later">稍后</string>
+    <string name="update_no_url">未找到下载地址</string>
+
+    <string name="danger_title">危险操作</string>
+    <string name="danger_note">以下操作不可撤销，请谨慎使用</string>
+    <string name="danger_delete_local">删除本地所有表情包</string>
+    <string name="danger_delete_cloud">删除云端所有表情包</string>
+
+    <string name="log_title">日志</string>
+    <string name="log_note">导出本次运行至今的 Debug 级日志，便于排查问题</string>
+    <string name="btn_export_logs">导出日志</string>
+    <string name="backup_title">备份与恢复</string>
+    <string name="backup_note">备份打包表情库、配置、图片缓存与缩略图为一个 ZIP 文件；恢复会覆盖当前全部数据</string>
+    <string name="btn_backup">备份到文件</string>
+    <string name="btn_restore">从文件恢复</string>
+    <string name="backup_running">备份中…</string>
+    <string name="restore_running">恢复中…</string>
+    <string name="backup_done">备份完成：%1$d 个文件</string>
+    <string name="restore_done">恢复完成，返回主界面后生效</string>
+    <string name="backup_failed">备份失败：%1$s</string>
+    <string name="restore_failed">恢复失败：%1$s</string>
+    <string name="restore_confirm_title">恢复备份</string>
+    <string name="restore_confirm">将覆盖当前表情库、配置与图片文件，确定继续？</string>
+    <string name="dedupe_title">分组查重</string>
+    <string name="dedupe_note">检查并合并历史重复分组；修复前会自动备份到应用数据目录的 backups 文件夹，可在下方恢复</string>
+    <string name="btn_dedupe">检查重复分组</string>
+    <string name="btn_restore_dedupe">恢复自动备份</string>
+    <string name="dedupe_scan_running">查重中…</string>
+    <string name="dedupe_repair_running">修复中…</string>
+    <string name="dedupe_prompt_title">发现重复分组</string>
+    <string name="dedupe_prompt_message">检测到 %1$d 条重复分组记录（涉及 %2$d 个分组）：\n%3$s\n\n已先备份到：\n%4$s\n\n可在设置页「分组查重」恢复此备份。\n\n是否立即修复？</string>
+    <string name="dedupe_more_groups">……另有 %1$d 个重复分组</string>
+    <string name="dedupe_repair_now">立即修复</string>
+    <string name="dedupe_repair_later">稍后</string>
+    <string name="dedupe_none">未发现重复分组</string>
+    <string name="dedupe_restore_title">选择要恢复的自动备份</string>
+    <string name="dedupe_restore_none">暂无自动备份</string>
+    <string name="dedupe_scan_failed">检查重复分组失败：%1$s</string>
+    <string name="dedupe_backup_failed">自动备份失败，未执行修复：%1$s</string>
+    <string name="dedupe_backup_failed_hint">自动备份失败，未执行修复：%1$s\n\n可在设置页「分组查重」中重试</string>
+    <string name="dedupe_repair_failed">修复重复分组失败：%1$s</string>
+    <string name="dedupe_repaired">已合并 %1$d 条重复分组记录</string>
+    <string name="operation_running">操作进行中，请稍候…</string>
+    <string name="guide_step">第 %1$d 步 / 共 %2$d 步</string>
+    <string name="guide_welcome_title">欢迎使用 OhMyMeme</string>
+    <string name="guide_welcome_desc">接下来 4 步完成基础配置，全部选项随时可在设置页修改。</string>
+    <string name="guide_storage_title">存储位置</string>
+    <string name="guide_storage_desc">选择表情原图与缩略图的存放目录。不确定就用默认位置。</string>
+    <string name="guide_storage_default">应用默认位置（推荐）</string>
+    <string name="guide_storage_custom">自定义位置（选择文件夹）</string>
+    <string name="guide_storage_picked">已选择：%1$s</string>
+    <string name="guide_copy_title">复制处理</string>
+    <string name="guide_copy_desc">通过微信、QQ 分享图片时的处理方式。默认仅修改后缀为 GIF，其余模式对超过 200px 上限的静态图生效。</string>
+    <string name="guide_sync_title">云同步</string>
+    <string name="guide_sync_desc">多设备同步表情与分组。可以现在跳过，之后随时在设置页配置 FTP / S3 / R2 / WebDAV。</string>
+    <string name="guide_done_title">配置完成</string>
+    <string name="guide_done_desc">一切就绪，点击「开始使用」进入主界面。</string>
+    <string name="guide_back">上一步</string>
+    <string name="guide_next">下一步</string>
+    <string name="guide_finish">开始使用</string>
+    <string name="log_export_failed">日志导出失败</string>
+    <string name="log_export_done">日志已导出</string>
+
+    <string name="thumbnail_section">缩略图</string>
+    <string name="thumbnail_quality_label">缩略图质量</string>
+    <string name="thumbnail_quality_value">%1$d（默认 85，范围 40–100）</string>
+    <string name="thumbnail_quality_hint">保存后若质量变化，会清除现有缩略图并按新质量在后台重新生成。质量越高体积越大、首次加载稍慢。</string>
+    <string name="storage_section">存储位置</string>
+    <string name="storage_note">localdata 目录（数据库/缓存/缩略图），配置文件 config.json 保持不变</string>
+    <string name="storage_speed_note">内部存储的读写速度通常远高于外部存储；外部存储容量更大。原图较多或追求加载速度时建议使用内部存储。</string>
+    <string name="btn_migrate_storage_internal">迁移到内部存储（更快）</string>
+    <string name="btn_migrate_storage_external">迁移到外部存储（释放内部空间）</string>
+    <string name="storage_migrate_title">迁移存储位置</string>
+    <string name="storage_migrate_message">将数据库、缓存与缩略图从
+%1$s
+迁移到
+%2$s
+目标位置的同名数据会被覆盖，迁移期间请勿退出应用。是否继续？</string>
+    <string name="storage_migrate_running">正在迁移存储位置，请勿退出应用…</string>
+    <string name="storage_migrate_done">存储位置已迁移</string>
+    <string name="storage_migrate_failed">迁移失败：%1$s</string>
+    <string name="storage_migrate_unsupported">自定义目录模式暂不支持内部/外部存储互转</string>
+    <string name="storage_migrate_busy">已有迁移正在进行，请稍候</string>
+    <string name="storage_migrating_wait">正在迁移存储位置，完成后会自动刷新，请稍候…</string>
+    <string name="storage_migrate_sync_active">云端同步进行中，请完成后再迁移存储位置</string>
+    <string name="thumbnail_quality_reset_failed">部分旧缩略图未能删除，请检查存储权限后重试</string>
+    <string name="thumbnail_quality_rebuilt">已清除旧缩略图，正在按 %1$d 质量重新生成</string>
+    <string name="guide_storage_speed">提示：内部存储的读写速度通常远高于外部存储，外部存储容量更大。之后可在设置中互转。</string>
+    <string name="hide_gallery_label">在系统相册中隐藏表情缓存</string>
+    <string name="hide_gallery_hint_custom">开启时在所选目录及其 cache/、thumbnails/ 写入 .nomedia，系统相册不再显示这些图片；关闭会删除标记文件，图片重新出现在相册中。该目录内的其它图片也会一并隐藏，建议选择专用目录。</string>
+    <string name="hide_gallery_apply_failed">相册隐藏设置未能生效，请检查所选目录的写入权限</string>
+    <string name="hide_gallery_disable_title">关闭相册隐藏</string>
+    <string name="hide_gallery_disable_message">关闭后会删除所选目录（含树根、cache/、thumbnails/）的 .nomedia，该目录内的所有图片（包括其它图片）都会重新出现在系统相册中。是否继续？</string>
+    <string name="hide_gallery_hint_default">当前为应用默认位置（Android/data），系统相册本就不会扫描；选择自定义目录后可在此控制是否隐藏其中的图片。</string>
+    <string name="btn_change_storage">修改存储位置</string>
+
+    <string name="lan_section">局域网互联</string>
+    <string name="lan_note">连接同一局域网内的电脑端 OhMyMeme（电脑设置页开启「局域网互联」服务）。连接时发送本机设备信息，需电脑端确认后方可传输；表情与配置均可双向同步，密钥需电脑端开启「允许密钥传输」后方可同步</string>
+    <string name="lan_port">端口</string>
+    <string name="lan_secret">互联密钥</string>
+    <string name="lan_secret_hint">留空表示信任局域网</string>
+    <string name="lan_direct_hint">IP:端口 直连，如 192.168.1.100:17852</string>
+    <string name="btn_lan_direct">直连</string>
+    <string name="lan_direct_invalid">请输入合法的 IP:端口，如 192.168.1.100:17852</string>
+    <string name="btn_lan_scan">扫描电脑</string>
+    <string name="btn_lan_qr">扫码连接</string>
+    <string name="btn_lan_usb">USB 连接</string>
+    <string name="lan_usb_hint">经 USB 数据线连接电脑：请在电脑端开启「USB 互联」并允许 USB 调试授权，本机会以 127.0.0.1 回环直连，无需同一局域网</string>
+    <string name="lan_usb_adb_title">需要开启 USB 调试</string>
+    <string name="lan_usb_adb_msg">USB 互联需要本机开启「USB 调试」。点「去设置」在打开的设置页中找到并打开「USB 调试」开关，返回本应用后将自动连接。</string>
+    <string name="lan_usb_adb_go">去设置</string>
+    <string name="lan_qr_prompt">对准电脑端「显示连接二维码」中的二维码</string>
+    <string name="lan_qr_invalid">二维码内容无效，请使用电脑端最新版生成的连接二维码</string>
+    <string name="lan_qr_secret_filled">已识别连接密钥，已自动填入</string>
+    <string name="btn_lan_connect">连接</string>
+    <string name="btn_lan_disconnect">断开</string>
+    <string name="btn_lan_pull">拉取表情</string>
+    <string name="btn_lan_push">上传表情</string>
+    <string name="btn_lan_pull_config">拉取配置</string>
+    <string name="btn_lan_push_config">推送配置</string>
+    <string name="btn_lan_pull_key">拉取密钥</string>
+    <string name="btn_lan_push_key">推送密钥</string>
+    <string name="lan_key_title">同步密钥</string>
+    <string name="lan_key_confirm">请勿在公共网络或不信任的网络进行此操作！</string>
+    <string name="lan_key_pulled">已从电脑同步密钥</string>
+    <string name="lan_key_pushed">已推送密钥到电脑</string>
+    <string name="lan_scanning">正在扫描局域网电脑...</string>
+    <string name="lan_scan_none">未发现电脑，请确认电脑端已开启局域网服务</string>
+    <string name="lan_scan_found">发现 %1$d 台电脑：</string>
+    <string name="lan_status_connected">已连接 %1$s（%2$s %3$s）</string>
+    <string name="lan_status_connected_direct">已连接 %1$s（直连）</string>
+    <string name="lan_status_disconnected">未连接</string>
+    <string name="lan_pick_peer">选择要连接的电脑</string>
+    <string name="lan_pull_done">已从电脑拉取 %1$d 个表情（跳过 %2$d，失败 %3$d）</string>
+    <string name="lan_push_done">已上传 %1$d 个表情到电脑（跳过 %2$d，失败 %3$d）</string>
+    <string name="lan_config_pulled">已从电脑同步配置</string>
+    <string name="lan_config_pushed">已推送配置到电脑</string>
+    <string name="lan_connecting">正在连接...</string>
+    <string name="lan_need_save">请先点击「保存」再操作</string>
+    <string name="storage_current">当前: %1$s</string>
+    <string name="storage_pick_title">选择新存储位置</string>
+    <string name="storage_transfer_title">转移现有文件</string>
+    <string name="storage_transfer_message">是否将现有数据（数据库/缓存/缩略图）转移到新位置？\n\n选择「转移」将复制现有文件到新位置；选择「不转移」将从空目录开始。</string>
+    <string name="storage_transfer">转移</string>
+    <string name="storage_no_transfer">不转移</string>
+    <string name="storage_moved">存储位置已修改</string>
+    <string name="storage_move_failed">存储位置修改失败</string>
+
+    <string name="qs_tile_title">快捷开关</string>
+    <string name="tile_label">OhMyMeme</string>
+    <string name="btn_add_qs_tile">添加到控制中心</string>
+    <string name="qs_tile_add_hint">添加后可在通知栏控制中心一键打开 OhMyMeme</string>
+    <string name="qs_tile_add_instructions">1. 下拉通知栏两次\n2. 点击快捷设置右下角的「编辑」（铅笔）图标\n3. 在可用磁贴中找到「OhMyMeme」，按住拖到上方网格\n4. 完成后点击磁贴即可一键打开程序\n\n长按磁贴可移动或移除。</string>
+
+    <string name="action_meme_menu">更多操作</string>
+    <string name="drag_file_missing">文件缺失</string>
+
+    <string name="action_toggle_sidebar">分组侧栏</string>
+    <string name="action_sort_mode">整理模式</string>
+    <string name="sort_mode_on">整理模式已开启，点击卡片进行多选</string>
+    <string name="sort_mode_off">整理模式已关闭</string>
+    <string name="action_toggle_drag_sort">拖拽排序</string>
+    <string name="drag_sort_on">拖拽排序已开启</string>
+    <string name="drag_sort_off">拖拽排序已关闭</string>
+    <string name="manage_select_all">全选</string>
+    <string name="manage_delete">批量删除</string>
+    <string name="manage_selected_count">已选 %1$d 项</string>
+    <string name="manage_batch_confirm">确定删除选中的 %1$d 个表情包吗？此操作不可恢复。</string>
+    <string name="manage_delete_done">已删除 %1$d 个表情包</string>
+    <string name="manage_delete_empty">请先选择表情包</string>
+    <string name="manage_add_to_collection">加入分组</string>
+    <string name="manage_tag">打标签</string>
+    <string name="manage_added_to_collection">已将 %1$d 个表情加入分组：%2$s</string>
+
+    <string name="overlay_title">悬浮联想</string>
+    <string name="overlay_hint">在聊天输入框上方悬浮推荐表情。QQ 与 TIM 支持把表情直接拖进聊天窗口发送；微信与 Telegram 的聊天窗口不接收图片拖放，点击后经分享面板发送。</string>
+    <string name="overlay_enabled">启用悬浮联想</string>
+    <string name="overlay_app_qq">QQ</string>
+    <string name="overlay_app_tim">TIM</string>
+    <string name="overlay_app_wechat">微信</string>
+    <string name="overlay_app_telegram">Telegram</string>
+    <string name="overlay_perm">开启权限</string>
+    <string name="overlay_status_off">未启用</string>
+    <string name="overlay_status_ready">权限已就绪。配置并启用 AI 后，打字并点击「找表情」。</string>
+    <string name="overlay_status_need_overlay">缺少「显示在其他应用上层」权限，点击「开启权限」授予</string>
+    <string name="overlay_status_need_a11y">缺少无障碍服务权限，点击「开启权限」开启「悬浮联想」</string>
+    <string name="overlay_status_need_both">缺少悬浮窗与无障碍权限，点击「开启权限」依次授予</string>
+    <string name="overlay_a11y_label">OhMyMeme AI 悬浮联想</string>
+    <string name="overlay_a11y_summary">输入文字时在聊天窗口上方推荐表情</string>
+    <string name="overlay_a11y_desc">监听聊天输入框的文字变化，在上方显示表情推荐，可直接拖拽发送。只在 QQ、TIM、微信、Telegram 中生效；仅点击「找表情」时将输入框末尾最多 30 字及图库描述发送给你配置的模型接口匹配。</string>
+    <string name="overlay_suggest_title">联想 · %1$s</string>
+    <string name="overlay_hint_drag">拖拽</string>
+    <string name="overlay_hint_tap">点击</string>
+    <string name="overlay_close">关闭推荐</string>
+    <string name="overlay_drag_preparing">正在准备表情，请稍后再拖一次</string>
+    <string name="overlay_drag_unsupported">当前应用不支持拖拽发送，请点击表情</string>
+    <string name="overlay_no_app">没有找到可发送的应用</string>
+
+    <string name="btn_reset">恢复默认</string>
+    <string name="btn_save">保存</string>
+    <string name="config_saved">已保存</string>
+    <string name="config_reset">已恢复默认设置</string>
+
+    <string-array name="clipboard_mode_options">
+        <item>关闭</item>
+        <item>应用切到前台时自动粘贴</item>
+        <item>点击搜索框时自动粘贴</item>
+    </string-array>
+
+    <string-array name="copy_mode_options">
+        <item>@string/copy_mode_0</item>
+        <item>@string/copy_mode_1</item>
+        <item>@string/copy_mode_2</item>
+        <item>@string/copy_mode_3</item>
+        <item>@string/copy_mode_4</item>
+    </string-array>
+
+    <string-array name="sync_type_options">
+        <item>@string/sync_type_none</item>
+        <item>@string/sync_type_ftp</item>
+        <item>@string/sync_type_s3</item>
+        <item>@string/sync_type_r2</item>
+        <item>@string/sync_type_webdav</item>
+    </string-array>
+
+    <string-array name="s3_addressing_options">
+        <item>@string/s3_addressing_virtual</item>
+        <item>@string/s3_addressing_path</item>
+    </string-array>
+
+    <string-array name="s3_signature_options">
+        <item>@string/s3_signature_v2</item>
+        <item>@string/s3_signature_v4</item>
+    </string-array>
+</resources>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <FrameLayout
+        android:id="@+id/card"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginEnd="5dp"
+        android:layout_marginBottom="5dp"
+        android:background="@drawable/bg_card"
+        android:clipToOutline="true"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/img_meme"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_photo"
+            app:tint="@color/muted" />
+
+        <ImageView
+            android:id="@+id/btn_drag_handle"
+            android:layout_width="20dp"
+            android:layout_height="25dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="-2dp"
+            android:layout_marginTop="-4dp"
+            android:background="@drawable/bg_drag_handle"
+            android:contentDescription="@string/action_drag_to_reorder"
+            android:padding="5dp"
+            android:src="@drawable/ic_drag_handle"
+            android:visibility="gone"
+            app:tint="@color/fg" />
+
+        <TextView
+            android:id="@+id/tv_meme_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="5dp"
+            android:layout_marginEnd="28dp"
+            android:background="@drawable/bg_badge"
+            android:paddingStart="6dp"
+            android:paddingTop="1dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="1dp"
+            android:textColor="#FFFFFF"
+            android:textSize="9sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tv_select_check"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_select_check"
+            android:gravity="center"
+            android:text="✓"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/btn_meme_menu"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="2dp"
+            android:background="@drawable/bg_meme_menu"
+            android:contentDescription="@string/action_meme_menu"
+            android:gravity="center"
+            android:text="⋯"
+            android:textColor="@color/fg_secondary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/tv_meme_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:background="@drawable/bg_name_overlay"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingStart="7dp"
+            android:paddingTop="20dp"
+            android:paddingEnd="7dp"
+            android:paddingBottom="5dp"
+            android:textColor="#CCFFFFFF"
+            android:textSize="10.5sp" />
+
+        <TextView android:id="@+id/ai_badge" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_gravity="bottom|start"
+            android:layout_marginStart="5dp" android:layout_marginBottom="23dp"
+            android:paddingHorizontal="5dp" android:paddingVertical="2dp"
+            android:textSize="10sp" android:textColor="#FFFFFF" android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/tv_cloud_badge"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="6dp"
+            android:layout_marginBottom="4dp"
+            android:background="@drawable/bg_cloud_badge"
+            android:contentDescription="@string/badge_cloud"
+            android:padding="3.5dp"
+            android:scaleType="center"
+            android:src="@drawable/ic_cloud"
+            android:visibility="gone"
+            app:tint="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/cloud_mask"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_cloud_mask"
+            android:gravity="center"
+            android:text="@string/cloud_mask_downloading"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:visibility="gone" />
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
