@@ -168,7 +168,7 @@ internal object AiLibrary {
         }
     }
 
-    fun match(c: Context, text: String, active: () -> Boolean): List<Meme> {
+    fun match(c: Context, text: String, session: MatchSession, active: () -> Boolean): List<Meme> {
         val secret = key(c)
         if (secret.isBlank()) throw DeepSeek.Failure("请设置 API Key")
         val model = prefs(c).getString("model",models.first())!!
@@ -182,7 +182,7 @@ internal object AiLibrary {
         if (entries.isEmpty()) throw DeepSeek.Failure("还没有描述，请检查设置中的分析进度")
         return AiText.rank(entries) {
             check(active() && enabled(c) && key(c) == secret)
-            client.match(model, AiText.tail(text), it)
+            client.match(model, AiText.tail(text), it, session)
         }.mapNotNull { library[it] }.filter { MemeDb.get(c).getById(it.id)?.fileHash == it.fileHash }
     }
 }

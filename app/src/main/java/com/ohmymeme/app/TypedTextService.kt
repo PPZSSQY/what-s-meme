@@ -1,6 +1,7 @@
 package com.ohmymeme.app
 
 import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.AccessibilityButtonController
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.ClipData
 import android.content.ComponentName
@@ -29,12 +30,12 @@ import java.util.concurrent.Executors
 /**
  * 输入联想无障碍服务：监听白名单聊天应用的输入框文本变化，
  * 在输入框上方弹出表情推荐浮窗；QQ/TIM 可拖拽直发，其余应用点击走分享面板。
- * 输入文本只用于本地匹配，不落盘、不上传。
+ * 点击系统无障碍按钮或备用入口后才提交末尾 30 字。
  */
 class TypedTextService : AccessibilityService() {
 
     private val main = Handler(Looper.getMainLooper())
-    private val queryPool = Executors.newSingleThreadExecutor()
+    private val queryPool = Executors.newFixedThreadPool(2)
     private val sendPool = Executors.newSingleThreadExecutor()
     private val dragPool = Executors.newSingleThreadExecutor()
 
@@ -60,21 +61,50 @@ class TypedTextService : AccessibilityService() {
     private var destroyed = false
     private var chatWindowId = -1
 
+    private var shortcutAvailable = false
+    private var shortcutRequest = false
+    private var session: MatchSession? = null
+    private val matching get() = session != null
+
+    private fun cancelMatch() {
+        val old = session
+        session = null
+        generation++
+        old?.cancel()
+    }
+    private var draftPkg = ""
+    private var draftWindow = -1
+    private var draftTime = 0L
+    private val shortcut = object : AccessibilityButtonController.AccessibilityButtonCallback() {
+        override fun onClicked(controller: AccessibilityButtonController) {
+            if (!destroyed) useShortcut()
+        }
+        override fun onAvailabilityChanged(controller: AccessibilityButtonController, available: Boolean) {
+            shortcutAvailable = available
+        }
+    }
+
     override fun onServiceConnected() {
         super.onServiceConnected()
         serviceInfo?.let { info ->
             info.flags = info.flags or AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
             serviceInfo = info
         }
+        accessibilityButtonController.apply {
+            registerAccessibilityButtonCallback(shortcut, main)
+            shortcutAvailable = isAccessibilityButtonAvailable
+        }
         main.post { clearOverlayCache() }
     }
 
     override fun onInterrupt() {
+        clearDraft()
         hideOverlay("interrupt")
     }
 
     override fun onDestroy() {
         destroyed = true
+        accessibilityButtonController.unregisterAccessibilityButtonCallback(shortcut)
         pendingQuery?.let { main.removeCallbacks(it) }
         pendingQuery = null
         cancelEmptyHide()
@@ -100,6 +130,11 @@ class TypedTextService : AccessibilityService() {
         val pkg = e.packageName?.toString() ?: return
         val type = e.eventType
 
+        if (type == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED &&
+            pkg != SYSTEM_UI && !isInputMethod(pkg) && (pkg != packageName || isOwnActivity(e))) {
+            if (draftWindow != e.windowId || draftPkg != pkg || pkg == TypedPrompt.WECHAT) clearDraft()
+            if (shortcutRequest && (pkg != showingPkg || e.windowId != chatWindowId)) hideOverlay("switch")
+        }
         // 浮窗自身也是本应用的窗口，其出现/更新会回流成窗口事件，不能因此收起
         if (pkg == packageName) {
             if (type == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && isOwnActivity(e)) {
@@ -109,7 +144,7 @@ class TypedTextService : AccessibilityService() {
         }
         // 输入法收起后不再需要推荐；窗口状态变化时确认输入法窗口还在不在
         if (type == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED &&
-            showingPkg.isNotEmpty() && !isImeVisible()
+            showingPkg.isNotEmpty() && !shortcutRequest && !isImeVisible()
         ) {
             hideOverlay("ime-hidden")
             return
@@ -175,12 +210,13 @@ class TypedTextService : AccessibilityService() {
     }
 
     private fun onTextChanged(e: AccessibilityEvent, target: TypedPrompt.Target) {
-        if (e.isPassword || !AiLibrary.enabled(this)) { hideOverlay("disabled"); return }
+        if (e.isPassword || e.source?.isPassword == true || !AiLibrary.enabled(this)) { clearDraft(); hideOverlay("disabled"); return }
         if (!isChatField(e, target)) {
+            clearDraft()
             hideOverlay("non-chat-field")
             return
         }
-        val text = eventText(e) ?: run { hideOverlay("no-text"); return }
+        val text = eventText(e) ?: run { clearDraft(); hideOverlay("no-text"); return }
         inputTop = sourceTop(e)
         chatWindowId = e.windowId
         val keyword = AiText.tail(text).ifBlank { "" }
@@ -188,6 +224,9 @@ class TypedTextService : AccessibilityService() {
             TAG,
             "text pkg=${target.pkg} len=${text.length} keywordLen=${keyword.length}"
         )
+        draftPkg = target.pkg
+        draftWindow = e.windowId
+        draftTime = SystemClock.elapsedRealtime()
         if (keyword.isEmpty()) {
             lastKeyword = ""
             inputTop = -1
@@ -198,6 +237,11 @@ class TypedTextService : AccessibilityService() {
         cancelEmptyHide()
         if (keyword == lastKeyword && overlay?.isShowing == true && showingPkg == target.pkg) return
         lastKeyword = keyword
+        if (shortcutAvailable || shortcutRequest) {
+            hideOverlay("new-draft")
+            inputTop = sourceTop(e)
+            return
+        }
         scheduleQuery(target, keyword)
     }
 
@@ -298,7 +342,7 @@ class TypedTextService : AccessibilityService() {
     }
 
     private fun scheduleEmptyHide() {
-        generation++
+        cancelMatch()
         emptyHideTask?.let { main.removeCallbacks(it) }
         val task = Runnable { hideOverlay("empty-text") }
         emptyHideTask = task
@@ -312,33 +356,98 @@ class TypedTextService : AccessibilityService() {
 
     private fun scheduleQuery(target: TypedPrompt.Target, keyword: String) {
         pendingQuery?.let { main.removeCallbacks(it) }
-        val gen = ++generation
+        cancelMatch()
+        val gen = generation
         val task = Runnable {
             if (!destroyed && gen == generation) showOverlay(target, "AI", emptyList()) {
                 if (gen != generation || !AiLibrary.enabled(this) || !enabledFor(this,target.pkg)) return@showOverlay
-                val request = ++generation
-                showOverlay(target, "AI", emptyList(), busy = true)
-                submit(queryPool) {
-                    var message = "没有合适的表情"
-                    val items = try {
-                        AiLibrary.match(this, keyword) { generation == request }
-                            .map { SuggestionOverlay.Item(it, thumbOf(it)) }
-                    } catch (e: Exception) {
-                        message = AiLibrary.error(e)
-                        emptyList()
-                    }
-                    main.post {
-                        if (request != generation || destroyed) return@post
-                        if (items.isEmpty()) {
-                            android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_SHORT).show()
-                            scheduleQuery(target, keyword)
-                        } else showOverlay(target, "AI", items)
-                    }
-                }
+                startMatch(target, keyword, false)
             }
         }
         pendingQuery = task
         main.postDelayed(task, QUERY_DELAY_MS)
+    }
+
+    private fun clearDraft() {
+        lastKeyword = ""
+        draftPkg = ""
+        draftWindow = -1
+        draftTime = 0L
+    }
+
+    private fun useShortcut() {
+        if (getSystemService(android.app.KeyguardManager::class.java).isKeyguardLocked) return
+        if (matching) { toast("正在匹配表情"); return }
+        if (!AiLibrary.enabled(this) || !isOverlayAllowed(this)) {
+            toast("请启用 AI 并允许悬浮窗")
+            return
+        }
+        val root = runCatching { rootInActiveWindow }.getOrNull()
+        val window = runCatching {
+            windows.firstOrNull { it.type == AccessibilityWindowInfo.TYPE_APPLICATION && it.isFocused }
+        }.getOrNull()
+        val focusedRoot = runCatching { window?.root }.getOrNull() ?: root
+        val id = window?.id ?: focusedRoot?.windowId ?: -1
+        val pkg = focusedRoot?.takeIf { it.windowId == id }?.packageName?.toString()
+            ?: draftPkg.takeIf { id != -1 && id == draftWindow }.orEmpty()
+        val target = TypedPrompt.targetOf(pkg)
+        if (target == null || !enabledFor(this,pkg)) {
+            toast("请先打开已启用的聊天应用并点入输入框")
+            return
+        }
+        val node = runCatching { focusedRoot?.findFocus(AccessibilityNodeInfo.FOCUS_INPUT) }.getOrNull()
+        val bounds = Rect()
+        node?.getBoundsInScreen(bounds)
+        val readable = node != null && node.windowId == id && node.packageName?.toString() == pkg &&
+            !node.isPassword && !node.isShowingHintText && node.isEditable && node.isVisibleToUser &&
+            bounds.top > screenHeightPx() / 3
+        val text = ShortcutDraft.select(
+            if (readable) node?.text?.toString().orEmpty() else null,
+            node != null && !readable, lastKeyword,
+            pkg == draftPkg && id == draftWindow && id != -1, SystemClock.elapsedRealtime() - draftTime
+        )
+        if (text.isEmpty()) {
+            toast("未读取到聊天文字，请在输入框内输入后再点快捷按钮")
+            return
+        }
+        inputTop = if (readable) bounds.top else -1
+        chatWindowId = id
+        lastKeyword = text
+        draftPkg = pkg
+        draftWindow = id
+        startMatch(target,text,true)
+    }
+
+    private fun startMatch(target: TypedPrompt.Target, keyword: String, viaShortcut: Boolean) {
+        if (matching || destroyed) return
+        pendingQuery?.let { main.removeCallbacks(it) }
+        pendingQuery = null
+        cancelEmptyHide()
+        stopImeWatch()
+        shortcutRequest = viaShortcut
+        val current = MatchSession()
+        session = current
+        val request = ++generation
+        showOverlay(target, "AI", emptyList(), busy = true)
+        submit(queryPool) {
+            var message = "没有合适的表情"
+            val items = try {
+                AiLibrary.match(this, keyword, current) { generation == request }
+                    .map { SuggestionOverlay.Item(it, thumbOf(it)) }
+            } catch (e: Exception) {
+                message = AiLibrary.error(e)
+                emptyList()
+            }
+            main.post {
+                if (request != generation || destroyed) return@post
+                session = null
+                if (items.isEmpty()) {
+                    toast(message)
+                    hideOverlay("no-results")
+                    if (!viaShortcut) scheduleQuery(target,keyword)
+                } else showOverlay(target, "AI", items)
+            }
+        }
     }
 
     private fun thumbOf(meme: Meme): Bitmap? = try {
@@ -403,7 +512,7 @@ class TypedTextService : AccessibilityService() {
                 "keywordLen=${keyword.length} inset=$inset"
         )
         view.show(title, hint, items, inset, target.canDrag, slots, busy, action)
-        startImeWatch()
+        if (!shortcutRequest) startImeWatch()
         if (target.canDrag) prepareDragFiles(items) else pruneDragPayloads(emptyList())
     }
 
@@ -588,17 +697,18 @@ class TypedTextService : AccessibilityService() {
     }
 
     private fun hideOverlay(reason: String) {
+        cancelMatch()
+        shortcutRequest = false
         cancelEmptyHide()
         stopImeWatch()
         chatWindowId = -1
-        generation++
         val showing = overlay?.isShowing == true
         if (showing) android.util.Log.d(TAG, "hide overlay: $reason")
         overlay?.hide()
     }
 
     private fun hideOverlayNow() {
-        generation++
+        cancelMatch()
         stopImeWatch()
         overlay?.dismissImmediately()
         clearOverlayCache()

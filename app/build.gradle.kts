@@ -32,7 +32,7 @@ android {
         applicationId = "com.ohmymeme.app"
         minSdk = 28
         targetSdk = 36
-        versionCode = 23
+        versionCode = 25
         versionName = appVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -41,7 +41,7 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".ai"
-            versionNameSuffix = "-ai.7"
+            versionNameSuffix = "-ai.9"
         }
         release {
             isMinifyEnabled = false
@@ -83,6 +83,7 @@ androidComponents {
 }
 
 dependencies {
+    implementation(libs.okhttp)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.recyclerview)

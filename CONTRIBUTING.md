@@ -1,5 +1,9 @@
 ## OhMyMeme AI 测试版
 
+ai.9 使用 versionCode 25，MatchSessionTest 通过回环套接字测试取消、重试和阻止后续批次。
+
+ai.8 使用 versionCode 24。ShortcutDraftTest 覆盖当前输入、空输入、敏感字段和跨窗口检查。
+
 ai.7 使用 versionCode 23。AiDiagnosticsTest 覆盖空值、拒答和缺少正文。
 
 ai.6 使用 versionCode 22，包含删除及重新导入进度回归测试。

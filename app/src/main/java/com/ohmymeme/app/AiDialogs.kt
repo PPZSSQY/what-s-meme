@@ -56,7 +56,7 @@ internal object AiDialogs {
         panel.addView(TextView(a).apply { text = "文字匹配模型" })
         panel.addView(model)
         panel.addView(TextView(a).apply {
-            text = "启用并保存后，所有已导入和新导入的本地图片会逐张发给上方接口分析（动图取首帧）。点击聊天浮窗才会发送输入末尾最多 30 字和图库描述。API 按用量计费。再次保存可补分析未完成的图片。"
+            text = "启用并保存后，所有已导入和新导入的本地图片会逐张发给上方接口分析（动图取首帧）。点击无障碍快捷按钮或聊天浮窗才会发送输入末尾最多 30 字和图库描述。API 按用量计费。再次保存可补分析未完成的图片。"
         })
         panel.addView(status)
         val dialog = AlertDialog.Builder(a).setTitle("AI 表情推荐")

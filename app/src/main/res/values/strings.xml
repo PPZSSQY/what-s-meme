@@ -413,7 +413,7 @@
     <string name="manage_added_to_collection">已将 %1$d 个表情加入分组：%2$s</string>
 
     <string name="overlay_title">悬浮联想</string>
-    <string name="overlay_hint">在聊天输入框上方悬浮推荐表情。QQ 与 TIM 支持把表情直接拖进聊天窗口发送；微信与 Telegram 的聊天窗口不接收图片拖放，点击后经分享面板发送。</string>
+    <string name="overlay_hint">在系统无障碍快捷方式中选择「OhMyMeme AI 悬浮联想」，输入文字后点击屏幕边缘的系统按钮即可匹配。未分配快捷按钮时仍可点「找表情」。QQ 与 TIM 支持把表情直接拖进聊天窗口发送；微信与 Telegram 的聊天窗口不接收图片拖放，点击后经分享面板发送。</string>
     <string name="overlay_enabled">启用悬浮联想</string>
     <string name="overlay_app_qq">QQ</string>
     <string name="overlay_app_tim">TIM</string>
@@ -421,13 +421,13 @@
     <string name="overlay_app_telegram">Telegram</string>
     <string name="overlay_perm">开启权限</string>
     <string name="overlay_status_off">未启用</string>
-    <string name="overlay_status_ready">权限已就绪。配置并启用 AI 后，打字并点击「找表情」。</string>
+    <string name="overlay_status_ready">权限已就绪。启用 AI 后，输入文字并点系统无障碍按钮或「找表情」。</string>
     <string name="overlay_status_need_overlay">缺少「显示在其他应用上层」权限，点击「开启权限」授予</string>
     <string name="overlay_status_need_a11y">缺少无障碍服务权限，点击「开启权限」开启「悬浮联想」</string>
     <string name="overlay_status_need_both">缺少悬浮窗与无障碍权限，点击「开启权限」依次授予</string>
     <string name="overlay_a11y_label">OhMyMeme AI 悬浮联想</string>
-    <string name="overlay_a11y_summary">输入文字时在聊天窗口上方推荐表情</string>
-    <string name="overlay_a11y_desc">监听聊天输入框的文字变化，在上方显示表情推荐，可直接拖拽发送。只在 QQ、TIM、微信、Telegram 中生效；仅点击「找表情」时将输入框末尾最多 30 字及图库描述发送给你配置的模型接口匹配。</string>
+    <string name="overlay_a11y_summary">点击无障碍快捷按钮匹配聊天表情</string>
+    <string name="overlay_a11y_desc">监听聊天输入框的文字变化，在上方显示表情推荐，可直接拖拽发送。只在 QQ、TIM、微信、Telegram 中生效；仅点击系统无障碍快捷按钮或「找表情」时将输入框末尾最多 30 字及图库描述发送给你配置的模型接口匹配。</string>
     <string name="overlay_suggest_title">联想 · %1$s</string>
     <string name="overlay_hint_drag">拖拽</string>
     <string name="overlay_hint_tap">点击</string>

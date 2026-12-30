@@ -1,5 +1,9 @@
 ## OhMyMeme AI 测试版
 
+ai.9 中 MatchSession 统一管理一次匹配的所有批次。关闭弹窗调用 OkHttp Call.cancel()，导入分析独立运行。
+
+ai.8 使用系统 AccessibilityButtonController，快捷按钮优先读取当前聊天框，节点不可用时仅允许同窗口 15 秒内的末尾文字。
+
 AiDiagnostics.response 用 opt 读取 refusal，区分空标记、拒答和空内容。
 
 MemeDb 删除和重新入库时清理对应 AI 记录。异步结果写入前用 ifCurrent 核对自增 ID 和哈希。
